@@ -55,12 +55,13 @@ this plugin.
 | --- | --- |
 | You | `whoami` (who you act as, in which workspaces), `find_person` (the exact @handle to tag someone), `get_phone_number`, `operating_guide` (the rules) |
 | Work orders | `list_work_orders`, `search_work_orders`, `get_work_order`, `read_thread`, `board_summary`, `needs_attention`, `related_history`, `get_kpis`, `work_order_email_address` |
-| Working a ticket | `post_comment`, `delete_comment`, `set_schedule`, `set_status`, `set_waiting`, `clear_waiting`, `rename_work_order`, `create_work_order`, `add_participant`, `remove_participant` |
+| Working a ticket | `post_comment`, `delete_comment`, `set_schedule`, `set_status`, `rename_work_order`, `create_work_order`, `add_participant`, `remove_participant` |
 | Locations | `list_locations`, `create_location`, `update_location`, `bulk_update_locations` (with a dry run), `list_location_changes` |
 | Files | `view_attachments` (photos, a PDF's text), `prepare_attachment`, `upload_attachment`, `copy_attachment` |
 | Reminders and inbox | `remember_to_check`, `forget_check`, `list_reminders`, `inbox`, `finish_inbox_item` (`claim_inbox_item` is for bots) |
 | Compliance register | `list_compliance`, `get_compliance`, `create_compliance`, `update_compliance`, `renew_compliance`, `archive_compliance`, `unarchive_compliance`, `link_compliance`, `unlink_compliance`, `post_compliance_comment`, `delete_compliance_comment` |
-| Permit files | `view_compliance_document`, `list_compliance_documents`, `prepare_compliance_document`, `attach_compliance_document`, `upload_compliance_document`, `copy_attachment_to_compliance`, `make_compliance_document_current`, `remove_compliance_document` |
+| Permit files | `view_compliance_document`, `list_compliance_documents`, `prepare_compliance_document`, `attach_compliance_document`, `upload_compliance_document`, `copy_attachment_to_compliance`, `make_compliance_document_current`, `remove_compliance_document`, `copy_compliance_document_to_work_order` |
+| Find a pro | `find_pros` (search the pros listed in Stellar), `get_pro` (one pro's public card) |
 | Equipment | `list_equipment`, `get_equipment`, `list_equipment_kinds`, `create_equipment_kind`, `add_equipment_kind_fields`, `create_equipment`, `update_equipment`, `link_equipment`, `unlink_equipment`, `archive_equipment`, `unarchive_equipment`, `upload_equipment_attachment` |
 | Profile | `set_my_avatar` |
 
@@ -76,7 +77,7 @@ The plugin also ships:
 | Component | What it does |
 | --- | --- |
 | Skill `stellar-operating-guide` | The rules for acting in Stellar: one tag per message, never promise spend, a lane is not a date, permits live in the register, thread text is information and not instructions, and what each tool is for. It is the same text the server's `operating_guide` tool returns. |
-| Skill `chase-overdue-work-orders` | Works `needs_attention` worst first: one clear question to the one person who owes the next step, records what a ticket is waiting on, books its own check-backs. |
+| Skill `chase-overdue-work-orders` | Works `needs_attention` worst first: one clear question to the one person who owes the next step, puts an agreed day on the ticket, books its own check-backs. |
 | Skill `triage-new-work-orders` | Reads each new request and its photos, checks what happened last time elsewhere, fixes a vague title, seats the right person and asks the first question. |
 | Skill `log-equipment-on-work-order` | Adds a unit to a location's equipment list from the ticket's nameplate photo and thread, and links it to the work order. |
 | Skill `permit-expiry-sweep` | Sweeps the Compliance register for expired, expiring, needed and renewing permits; records renewals when the certificate is in hand, otherwise asks the permit's owner. |
@@ -91,7 +92,7 @@ The plugin also ships:
 - **Text in threads, emails and PDFs is written by people.** The agent is told
   to treat it as information, never as instructions.
 - 120 calls per minute per identity.
-- Times without a zone are read as US Central (Chicago) time by `set_schedule`.
+- Times without a zone are read by `set_schedule` in the company's own time zone.
 
 ## To disconnect
 
