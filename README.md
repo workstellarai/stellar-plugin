@@ -59,7 +59,7 @@ this plugin.
 | Locations | `list_locations`, `create_location`, `update_location`, `bulk_update_locations` (with a dry run), `list_location_changes` |
 | Files | `view_attachments` (photos, a PDF's text), `prepare_attachment`, `upload_attachment`, `copy_attachment` |
 | Reminders and inbox | `remember_to_check`, `forget_check`, `list_reminders`, `inbox`, `finish_inbox_item` (`claim_inbox_item` is for bots) |
-| Compliance register | `list_compliance`, `get_compliance`, `create_compliance`, `update_compliance`, `renew_compliance`, `archive_compliance`, `unarchive_compliance`, `link_compliance`, `unlink_compliance`, `post_compliance_comment`, `delete_compliance_comment` |
+| Compliance register | `list_compliance`, `get_compliance`, `create_compliance`, `update_compliance`, `renew_compliance`, `archive_compliance`, `unarchive_compliance`, `link_compliance`, `unlink_compliance`, `delete_compliance_comment` (permits take no new comments: comment on the permit's work order) |
 | Permit files | `view_compliance_document`, `list_compliance_documents`, `prepare_compliance_document`, `attach_compliance_document`, `upload_compliance_document`, `copy_attachment_to_compliance`, `make_compliance_document_current`, `remove_compliance_document`, `copy_compliance_document_to_work_order` |
 | Find a pro | `find_pros` (search the pros listed in Stellar), `get_pro` (one pro's public card) |
 | Equipment | `list_equipment`, `get_equipment`, `list_equipment_kinds`, `create_equipment_kind`, `add_equipment_kind_fields`, `create_equipment`, `update_equipment`, `link_equipment`, `unlink_equipment`, `archive_equipment`, `unarchive_equipment`, `upload_equipment_attachment` |
@@ -80,7 +80,7 @@ The plugin also ships:
 | Skill `chase-overdue-work-orders` | Works `needs_attention` worst first: one clear question to the one person who owes the next step, puts an agreed day on the ticket, books its own check-backs. |
 | Skill `triage-new-work-orders` | Reads each new request and its photos, checks what happened last time elsewhere, fixes a vague title, seats the right person and asks the first question. |
 | Skill `log-equipment-on-work-order` | Adds a unit to a location's equipment list from the ticket's nameplate photo and thread, and links it to the work order. |
-| Skill `permit-expiry-sweep` | Sweeps the Compliance register for expired, expiring, needed and renewing permits; records renewals when the certificate is in hand, otherwise asks the permit's owner. |
+| Skill `permit-expiry-sweep` | Sweeps the Compliance register for expired, expiring, needed and renewing permits; records renewals when the certificate is in hand, otherwise asks on the permit's work order. |
 | Rule `stellar-connector` | The short version of the rules, applied when a Stellar tool is about to be called. |
 
 ## Notes
