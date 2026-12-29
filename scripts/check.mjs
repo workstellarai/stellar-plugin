@@ -38,6 +38,8 @@ for (const k of ["logo", "mcpServers", "skills", "rules", "agents", "commands", 
 }
 
 const mcpText = readFileSync(join(root, "mcp.json"), "utf8");
+// Cursor reads mcp.json; Grok Build and other clients read .mcp.json. Keep them the same.
+if (!existsSync(join(root, ".mcp.json")) || readFileSync(join(root, ".mcp.json"), "utf8") !== mcpText) fail(".mcp.json must be an exact copy of mcp.json");
 const declared = new Set(Object.keys(manifest.variables ?? {}));
 for (const m of mcpText.matchAll(/\$\{([A-Za-z0-9_]+)\}/g)) if (!declared.has(m[1])) fail(`mcp.json: \${${m[1]}} is not declared under variables`);
 
